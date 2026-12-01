@@ -13,6 +13,8 @@ import {
   Grid,
   IconButton,
   LinearProgress,
+  Menu,
+  MenuItem,
   Stack,
   Toolbar,
   Typography,
@@ -599,6 +601,8 @@ function App() {
     window.location.hash.startsWith('#dashboard')
   );
 
+  const [menuAnchor, setMenuAnchor] = useState(null);
+
 
   useEffect(() => {
 
@@ -749,9 +753,61 @@ function App() {
                 </Button>
 
 
-                <IconButton className="mobile-menu">
+                <IconButton
+                  className="mobile-menu"
+                  aria-label="Open navigation"
+                  aria-controls={
+                    menuAnchor ? 'mobile-nav-menu' : undefined
+                  }
+                  aria-expanded={
+                    menuAnchor ? 'true' : undefined
+                  }
+                  onClick={(event) =>
+                    setMenuAnchor(event.currentTarget)
+                  }
+                >
                   <MenuRounded />
                 </IconButton>
+
+                <Menu
+                  id="mobile-nav-menu"
+                  anchorEl={menuAnchor}
+                  open={Boolean(menuAnchor)}
+                  onClose={() => setMenuAnchor(null)}
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                  }}
+                  transformOrigin={{
+                    vertical: 'top',
+                    horizontal: 'right',
+                  }}
+                >
+                  {[
+                    ['Features', 'features'],
+                    ['How it works', 'how-it-works'],
+                    ['Benefits', 'benefits'],
+                  ].map(([label, target]) => (
+                    <MenuItem
+                      key={target}
+                      onClick={() => {
+                        setMenuAnchor(null);
+                        window.location.hash = target;
+                      }}
+                    >
+                      {label}
+                    </MenuItem>
+                  ))}
+
+                  <MenuItem
+                    onClick={() => {
+                      setMenuAnchor(null);
+                      openDashboard();
+                    }}
+                  >
+                    Sign in
+                  </MenuItem>
+                </Menu>
 
               </Stack>
 
@@ -760,11 +816,6 @@ function App() {
           </Container>
         </AppBar>
 
-
-        {/* =========================
-           PART 2 STARTS AFTER THIS
-           Continue from here
-        ========================= */}
 
         <Box component="main">
           {/* =========================
@@ -1353,7 +1404,7 @@ function App() {
               variant="body2"
               color="text.secondary"
             >
-              © 2026 CloudFusion. All rights reserved.
+              © {new Date().getFullYear()} CloudFusion. All rights reserved.
             </Typography>
 
           </Container>
